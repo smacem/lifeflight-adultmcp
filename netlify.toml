@@ -1,16 +1,10 @@
+# Netlify site retired. Everything redirects to the Replit-hosted app.
+# 302 = temporary while testing; change to 301 once verified.
 [build]
-  command = "npm install --legacy-peer-deps && npm run build"
-  publish = "dist/public"   # keep this if your index.html ends up in dist/public
-
-# 1) API proxy to Replit (must be BEFORE the SPA redirect)
-[[redirects]]
-  from = "/api/*"
-  to = "https://EHS-LifeFlight-Adult-MCP-Schedule.replit.app/api/:splat"
-  status = 200
-  force = true
-
-# 2) SPA fallback so client routes don’t 404
+  command = "mkdir -p netlify-redirect && echo 'Moved to https://lifeflight-adultmcp.team/' > netlify-redirect/index.html"
+  publish = "netlify-redirect"
 [[redirects]]
   from = "/*"
-  to = "/index.html"
-  status = 200
+  to = "https://lifeflight-adultmcp.team/:splat"
+  status = 302
+  force = true
