@@ -6,5 +6,5 @@
 [[redirects]]
   from = "/*"
   to = "https://lifeflight-adultmcp.team/:splat"
-  status = 302
+  status = 301
   force = true
